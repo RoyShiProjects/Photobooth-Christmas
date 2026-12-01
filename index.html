@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#faf3e3">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
-<title>Christmas Photobooth</title>
+<title>Kathy's Christmas Photobooth</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
@@ -163,7 +163,7 @@ button:disabled{opacity:.45;cursor:default}
 
 <!-- SETUP -->
 <section id="setup" class="screen" hidden>
-  <h1 class="title"><span class="spark">✦</span>Christmas Photobooth<span class="spark">✦</span></h1>
+  <h1 class="title"><span class="spark">✦</span>Kathy's Christmas Photobooth<span class="spark">✦</span></h1>
   <form class="card" id="setupForm">
     <div class="preview-lines" aria-label="Printed on every strip"><span class="l1" id="pvTitle"></span><span class="l2" id="pvDate"></span></div>
     <p>printed at the bottom of every strip. change it, and add a verse if you like.</p>
@@ -177,7 +177,7 @@ button:disabled{opacity:.45;cursor:default}
 
 <!-- BOOTH -->
 <section id="booth" class="screen" hidden>
-  <h1 class="title"><span class="spark">✦</span>Christmas Photobooth<span class="spark">✦</span></h1>
+  <h1 class="title"><span class="spark">✦</span>Kathy's Christmas Photobooth<span class="spark">✦</span></h1>
   <div class="window">
     <div class="frame">
       <svg class="bow" viewBox="0 0 76 52" aria-hidden="true">
@@ -1050,7 +1050,15 @@ button:disabled{opacity:.45;cursor:default}
     fallbackSave(file);
   }
   $("saveBtn").addEventListener("click", () => { if (state.file) saveFile(state.file); });
-  $("saveGifBtn").addEventListener("click", () => { if (state.gif) saveFile(state.gif); });
+  // the gif is saved straight to the device (a plain download), not handed to the share sheet
+  $("saveGifBtn").addEventListener("click", () => {
+    const file = state.gif; if (!file) return;
+    const url = URL.createObjectURL(file);
+    const a = document.createElement("a"); a.href = url; a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast("saved " + file.name);
+  });
   function fallbackSave(file){
     const url = URL.createObjectURL(file);
     if (isIOS) { $("sheetImg").src = url; $("sheet").hidden = false; return; }
