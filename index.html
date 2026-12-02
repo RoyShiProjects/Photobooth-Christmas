@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#faf3e3">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
-<title>Kathy's Christmas Photobooth</title>
+<title>Christmas Photobooth</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
@@ -163,7 +163,7 @@ button:disabled{opacity:.45;cursor:default}
 
 <!-- SETUP -->
 <section id="setup" class="screen" hidden>
-  <h1 class="title"><span class="spark">✦</span>Kathy's Christmas Photobooth<span class="spark">✦</span></h1>
+  <h1 class="title"><span class="spark">✦</span>Christmas Photobooth<span class="spark">✦</span></h1>
   <form class="card" id="setupForm">
     <div class="preview-lines" aria-label="Printed on every strip"><span class="l1" id="pvTitle"></span><span class="l2" id="pvDate"></span></div>
     <p>printed at the bottom of every strip. change it, and add a verse if you like.</p>
@@ -177,7 +177,7 @@ button:disabled{opacity:.45;cursor:default}
 
 <!-- BOOTH -->
 <section id="booth" class="screen" hidden>
-  <h1 class="title"><span class="spark">✦</span>Kathy's Christmas Photobooth<span class="spark">✦</span></h1>
+  <h1 class="title"><span class="spark">✦</span>Christmas Photobooth<span class="spark">✦</span></h1>
   <div class="window">
     <div class="frame">
       <svg class="bow" viewBox="0 0 76 52" aria-hidden="true">
@@ -260,7 +260,7 @@ button:disabled{opacity:.45;cursor:default}
   const DEF_TITLE = "Merry Christmas!";
   const DEF_DATE = "12.25.2026";
   const TIMERS = [3, 5, 7, 10, 15, 20];
-  const VERSES = ["Galatians 2:20", "家倍愛"];
+  const VERSES = ["Galatians 2.20", "Family of Love (家倍愛)"];
 
   // Filters: one list of CSS-style steps drives both the live camera preview and the saved photo.
   const FILTERS = {
@@ -289,7 +289,7 @@ button:disabled{opacity:.45;cursor:default}
   };
 
   const state = {
-    extra: store.get("extra", "Galatians 2:20"),
+    extra: store.get("extra", "Galatians 2.20"),
     title: store.get("title", DEF_TITLE), date: store.get("date", DEF_DATE),
     timer: TIMERS.includes(+store.get("timer", 10)) ? +store.get("timer", 10) : 10,
     filter: FILTERS[store.get("filter", "soft")] ? store.get("filter", "soft") : "soft",
