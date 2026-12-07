@@ -286,6 +286,8 @@ button:disabled{opacity:.45;cursor:default}
     manger:    { label: "manger",            bg: "#f8eed6", ink: "#8a5a2b", sub: "#8a7355" },
     advent:    { label: "advent",            bg: "#f3ecf6", ink: "#6a4a8c", sub: "#7d6f8a" },
     olive:     { label: "olive branch",      bg: "#f3f1e0", ink: "#5d6b3a", sub: "#7a7a5c" },
+    poinsettia:{ label: "poinsettia",        bg: "#7f1a24", ink: "#f7e4b4", sub: "#f0c8c2" },
+    evergreen: { label: "evergreen",         bg: "#17402b", ink: "#f3dd9a", sub: "#cfe0d2" },
   };
 
   const state = {
@@ -658,7 +660,7 @@ button:disabled{opacity:.45;cursor:default}
   }
 
   function decorate(ctx, ox, theme, textBox){
-    const r = rng({ bethlehem: 11, shepherds: 23, manger: 37, advent: 41, olive: 53 }[theme]);
+    const r = rng({ bethlehem: 11, shepherds: 23, manger: 37, advent: 41, olive: 53, poinsettia: 61, evergreen: 67 }[theme]);
     const L = ox + SIDE, R = ox + SW - SIDE, T = FOOT_TOP, B = FOOT_TOP + FOOT_H, cx = ox + SW / 2, gold = "#d9b45a";
     const clear = (x, y, pad = 14) => x > textBox.x0 - pad && x < textBox.x1 + pad && y > textBox.y0 - pad && y < textBox.y1 + pad;
     const sprinkle = (n, y0, y1, pad, cols, skip) => {
@@ -708,6 +710,32 @@ button:disabled{opacity:.45;cursor:default}
       [[L + 16, 140, "#8e6bb0"], [L + 44, 190, "#8e6bb0"], [R - 44, 190, "#e4a1b8"], [R - 16, 140, "#8e6bb0"]].forEach(([x, h, c]) => drawCandle(ctx, x, base, h, c));
       sprinkle(12, T + 20, B - 30, 20, [gold, "#ffffff"], x => x < L + 70 || x > R - 70);
     }
+    if (theme === "poinsettia") {
+      const fy = T + 52;
+      const petal = (ang, len, wid, fill) => {
+        ctx.save(); ctx.translate(cx, fy); ctx.rotate(ang); ctx.fillStyle = fill;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(len * .45, -wid, len, 0); ctx.quadraticCurveTo(len * .45, wid, 0, 0); ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,.16)"; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
+      };
+      for (let k = 0; k < 8; k++) petal(k * Math.PI / 4 + Math.PI / 8, 50, 11, "#2f6b3d");   // green leaves behind
+      for (let k = 0; k < 8; k++) petal(k * Math.PI / 4, 44, 14, "#b3212d");                  // deep red petals
+      for (let k = 0; k < 6; k++) petal(k * Math.PI / 3 + .26, 31, 11, "#df4450");            // bright red petals in front
+      ctx.fillStyle = gold; ctx.beginPath(); ctx.arc(cx, fy, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff3c4"; [[-3, -2], [3, -3], [0, 3], [-4, 3], [4, 2]].forEach(([dx, dy]) => { ctx.beginPath(); ctx.arc(cx + dx, fy + dy, 1.6, 0, Math.PI * 2); ctx.fill(); });
+      sprinkle(22, T + 16, B - 8, 18, [gold, "#ffffff"], (x, y) => Math.abs(x - cx) < 72 && y < T + 108);
+    }
+    if (theme === "evergreen") {
+      glow(cx, T + 16, 34);
+      ctx.fillStyle = "#7a5232"; ctx.fillRect(cx - 5, T + 88, 10, 9);
+      [[T + 44, T + 90, 40, "#1f6b43"], [T + 32, T + 68, 30, "#2a8556"], [T + 20, T + 47, 20, "#37a36a"]].forEach(([ay, by, hw, c]) => {
+        ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(cx, ay); ctx.lineTo(cx + hw, by); ctx.lineTo(cx - hw, by); ctx.closePath(); ctx.fill();
+      });
+      drawStar(ctx, cx, T + 15, 10, gold);
+      [[-12, 56, "#df4450"], [13, 62, gold], [-24, 79, gold], [20, 81, "#df4450"], [-2, 82, "#ffffff"], [-6, 40, gold], [8, 44, "#df4450"]].forEach(([dx, y, c]) => {
+        ctx.fillStyle = c; ctx.beginPath(); ctx.arc(cx + dx, T + y, 4.2, 0, Math.PI * 2); ctx.fill();
+      });
+      sprinkle(22, T + 16, B - 8, 18, [gold, "#ffffff"], (x, y) => Math.abs(x - cx) < 70 && y < T + 108);
+    }
     if (theme === "olive") {
       const pt = t => [L + 4 + (PW - 8) * t, T + 28 + 26 * Math.sin(Math.PI * t)];
       ctx.strokeStyle = "#7a8a4a"; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.beginPath();
@@ -734,7 +762,7 @@ button:disabled{opacity:.45;cursor:default}
     const narrow = state.theme === "advent";
     const maxW = narrow ? PW - 176 : PW - 40;
     const hasExtra = !!state.extra;
-    const shift = { bethlehem: 30, shepherds: -6, manger: 52, advent: 0, olive: 24 }[state.theme];
+    const shift = { bethlehem: 30, shepherds: -6, manger: 52, advent: 0, olive: 24, poinsettia: 52, evergreen: 52 }[state.theme];
     const block = hasExtra ? 150 : 106;
     const top = FOOT_TOP + (FOOT_H - block) / 2 + shift;
 
